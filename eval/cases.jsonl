@@ -1,0 +1,25 @@
+{"id": "c01", "question": "عايز شقة 3 غرف في التجمع الخامس في حدود 7 مليون", "image": "eval/images/c01.png", "expected": "VD-101", "kind": "answerable", "note": "صورة مطابقة + سعر"}
+{"id": "c02", "question": "شقة غرفتين في التجمع الخامس", "image": "eval/images/c02.png", "expected": "VD-102", "kind": "answerable", "note": "قص 6% من الأطراف"}
+{"id": "c03", "question": "دوبلكس في التجمع الخامس فيه حديقة", "image": "eval/images/c03.png", "expected": "VD-103", "kind": "answerable", "note": "ضغط JPEG"}
+{"id": "c04", "question": "استوديو مفروش في التجمع الخامس", "image": "eval/images/c04.png", "expected": "VD-105", "kind": "answerable", "note": "إضاءة أقل 12%"}
+{"id": "c05", "question": "تاون هاوس في التجمع الخامس بحديقة", "image": "eval/images/c05.png", "expected": "VD-106", "kind": "answerable", "note": "صورة كما هي"}
+{"id": "c06", "question": "فيلا في الشيخ زايد فيها حمام سباحة", "image": "eval/images/c06.png", "expected": "VD-201", "kind": "answerable", "note": "إضاءة أعلى 12%"}
+{"id": "c07", "question": "شقة 3 غرف في الشيخ زايد", "image": "eval/images/c07.png", "expected": "VD-202", "kind": "answerable", "note": "قص 6%"}
+{"id": "c08", "question": "شقة مفروشة في الشيخ زايد", "image": "eval/images/c08.png", "expected": "VD-204", "kind": "answerable", "note": "ضغط JPEG"}
+{"id": "c09", "question": "فيلا في 6 أكتوبر", "image": "eval/images/c09.png", "expected": "VD-301", "kind": "answerable", "note": "صورة كما هي"}
+{"id": "c10", "question": "شقة في أكتوبر في حدود 5 مليون", "image": "eval/images/c10.png", "expected": "VD-302", "kind": "answerable", "note": "إضاءة أقل"}
+{"id": "c11", "question": "شقة في المعادي", "image": "eval/images/c11.png", "expected": "VD-401", "kind": "answerable", "note": "صورة كما هي"}
+{"id": "c12", "question": "شقة في مدينة نصر", "image": "eval/images/c12.png", "expected": "VD-501", "kind": "answerable", "note": "إضاءة أعلى"}
+{"id": "c13", "question": "شقة بفيو في المقطم", "image": "eval/images/c13.png", "expected": "VD-601", "kind": "answerable", "note": "قص 6%"}
+{"id": "c14", "question": "بنتهاوس في مصر الجديدة", "image": "eval/images/c14.png", "expected": "VD-702", "kind": "answerable", "note": "صورة كما هي"}
+{"id": "c15", "question": "شاليه مفروش في العين السخنة", "image": "eval/images/c15.png", "expected": "VD-801", "kind": "answerable", "note": "ضغط JPEG"}
+{"id": "o01", "question": "عايز شقة 5 غرف في التجمع الخامس", "image": "eval/images/o01.png", "expected": null, "kind": "out_of_scope", "note": "مفيش 5 غرف في العينة"}
+{"id": "o02", "question": "عايز فيلا في العين السخنة", "image": "eval/images/o02.png", "expected": null, "kind": "out_of_scope", "note": "مفيش فيلا في السخنة"}
+{"id": "o03", "question": "عندكم شقق في التجمع الخامس؟", "image": "eval/images/o03.png", "expected": null, "kind": "out_of_scope", "note": "صورة مش عقار: رسم بياني"}
+{"id": "o04", "question": "عندكم شقق في المعادي؟", "image": "eval/images/o04.png", "expected": null, "kind": "out_of_scope", "note": "صورة مش عقار: كارت بسيط"}
+{"id": "o05", "question": "شاليه في الرياض", "image": "eval/images/o05.png", "expected": null, "kind": "out_of_scope", "note": "الرياض مش في العينة"}
+{"id": "o06", "question": "عايز شقة في حدود مليونين", "image": "eval/images/o06.png", "expected": null, "kind": "out_of_scope", "note": "أرخص وحدة 2.6 مليون"}
+{"id": "o07", "question": "عايز شقة 4 غرف في أكتوبر", "image": "eval/images/o07.png", "expected": null, "kind": "out_of_scope", "note": "مفيش 4 غرف في أكتوبر"}
+{"id": "o08", "question": "شقة 4 غرف في المعادي", "image": "eval/images/o08.png", "expected": null, "kind": "out_of_scope", "note": "مفيش 4 غرف في المعادي"}
+{"id": "o09", "question": "عايز حاجة زي كده في التجمع الخامس", "image": "eval/images/o09.png", "expected": null, "kind": "out_of_scope", "note": "صورة مش من العينة: حمام"}
+{"id": "o10", "question": "فيه حاجة زي دي في الشيخ زايد؟", "image": "eval/images/o10.png", "expected": null, "kind": "out_of_scope", "note": "صورة مش من العينة: منظر ليلي"}

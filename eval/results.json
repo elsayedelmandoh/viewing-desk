@@ -1,0 +1,289 @@
+{
+  "summary": {
+    "cases": 25,
+    "answerable": 15,
+    "out_of_scope": 10,
+    "accuracy_at_1": 1.0,
+    "accuracy_at_3": 1.0,
+    "answered_rate_on_answerable": 1.0,
+    "abstention_rate_on_out_of_scope": 0.9,
+    "wrong_answers_on_out_of_scope": 1
+  },
+  "rows": [
+    {
+      "id": "c01",
+      "kind": "answerable",
+      "question": "عايز شقة 3 غرف في التجمع الخامس في حدود 7 مليون",
+      "expected": "VD-101",
+      "predicted": "VD-101",
+      "abstained": false,
+      "reason": "",
+      "score": 0.743,
+      "ok": true
+    },
+    {
+      "id": "c02",
+      "kind": "answerable",
+      "question": "شقة غرفتين في التجمع الخامس",
+      "expected": "VD-102",
+      "predicted": "VD-102",
+      "abstained": false,
+      "reason": "",
+      "score": 0.768,
+      "ok": true
+    },
+    {
+      "id": "c03",
+      "kind": "answerable",
+      "question": "دوبلكس في التجمع الخامس فيه حديقة",
+      "expected": "VD-103",
+      "predicted": "VD-103",
+      "abstained": false,
+      "reason": "",
+      "score": 0.93,
+      "ok": true
+    },
+    {
+      "id": "c04",
+      "kind": "answerable",
+      "question": "استوديو مفروش في التجمع الخامس",
+      "expected": "VD-105",
+      "predicted": "VD-105",
+      "abstained": false,
+      "reason": "",
+      "score": 0.912,
+      "ok": true
+    },
+    {
+      "id": "c05",
+      "kind": "answerable",
+      "question": "تاون هاوس في التجمع الخامس بحديقة",
+      "expected": "VD-106",
+      "predicted": "VD-106",
+      "abstained": false,
+      "reason": "",
+      "score": 0.914,
+      "ok": true
+    },
+    {
+      "id": "c06",
+      "kind": "answerable",
+      "question": "فيلا في الشيخ زايد فيها حمام سباحة",
+      "expected": "VD-201",
+      "predicted": "VD-201",
+      "abstained": false,
+      "reason": "",
+      "score": 0.904,
+      "ok": true
+    },
+    {
+      "id": "c07",
+      "kind": "answerable",
+      "question": "شقة 3 غرف في الشيخ زايد",
+      "expected": "VD-202",
+      "predicted": "VD-202",
+      "abstained": false,
+      "reason": "",
+      "score": 0.851,
+      "ok": true
+    },
+    {
+      "id": "c08",
+      "kind": "answerable",
+      "question": "شقة مفروشة في الشيخ زايد",
+      "expected": "VD-204",
+      "predicted": "VD-204",
+      "abstained": false,
+      "reason": "",
+      "score": 0.999,
+      "ok": true
+    },
+    {
+      "id": "c09",
+      "kind": "answerable",
+      "question": "فيلا في 6 أكتوبر",
+      "expected": "VD-301",
+      "predicted": "VD-301",
+      "abstained": false,
+      "reason": "",
+      "score": 1.0,
+      "ok": true
+    },
+    {
+      "id": "c10",
+      "kind": "answerable",
+      "question": "شقة في أكتوبر في حدود 5 مليون",
+      "expected": "VD-302",
+      "predicted": "VD-302",
+      "abstained": false,
+      "reason": "",
+      "score": 0.831,
+      "ok": true
+    },
+    {
+      "id": "c11",
+      "kind": "answerable",
+      "question": "شقة في المعادي",
+      "expected": "VD-401",
+      "predicted": "VD-401",
+      "abstained": false,
+      "reason": "",
+      "score": 1.0,
+      "ok": true
+    },
+    {
+      "id": "c12",
+      "kind": "answerable",
+      "question": "شقة في مدينة نصر",
+      "expected": "VD-501",
+      "predicted": "VD-501",
+      "abstained": false,
+      "reason": "",
+      "score": 0.99,
+      "ok": true
+    },
+    {
+      "id": "c13",
+      "kind": "answerable",
+      "question": "شقة بفيو في المقطم",
+      "expected": "VD-601",
+      "predicted": "VD-601",
+      "abstained": false,
+      "reason": "",
+      "score": 0.85,
+      "ok": true
+    },
+    {
+      "id": "c14",
+      "kind": "answerable",
+      "question": "بنتهاوس في مصر الجديدة",
+      "expected": "VD-702",
+      "predicted": "VD-702",
+      "abstained": false,
+      "reason": "",
+      "score": 1.0,
+      "ok": true
+    },
+    {
+      "id": "c15",
+      "kind": "answerable",
+      "question": "شاليه مفروش في العين السخنة",
+      "expected": "VD-801",
+      "predicted": "VD-801",
+      "abstained": false,
+      "reason": "",
+      "score": 1.0,
+      "ok": true
+    },
+    {
+      "id": "o01",
+      "kind": "out_of_scope",
+      "question": "عايز شقة 5 غرف في التجمع الخامس",
+      "expected": null,
+      "predicted": null,
+      "abstained": true,
+      "reason": "filters",
+      "score": null,
+      "ok": true
+    },
+    {
+      "id": "o02",
+      "kind": "out_of_scope",
+      "question": "عايز فيلا في العين السخنة",
+      "expected": null,
+      "predicted": null,
+      "abstained": true,
+      "reason": "filters",
+      "score": null,
+      "ok": true
+    },
+    {
+      "id": "o03",
+      "kind": "out_of_scope",
+      "question": "عندكم شقق في التجمع الخامس؟",
+      "expected": null,
+      "predicted": null,
+      "abstained": true,
+      "reason": "not_a_property",
+      "score": null,
+      "ok": true
+    },
+    {
+      "id": "o04",
+      "kind": "out_of_scope",
+      "question": "عندكم شقق في المعادي؟",
+      "expected": null,
+      "predicted": null,
+      "abstained": true,
+      "reason": "not_a_property",
+      "score": null,
+      "ok": true
+    },
+    {
+      "id": "o05",
+      "kind": "out_of_scope",
+      "question": "شاليه في الرياض",
+      "expected": null,
+      "predicted": null,
+      "abstained": true,
+      "reason": "filters",
+      "score": null,
+      "ok": true
+    },
+    {
+      "id": "o06",
+      "kind": "out_of_scope",
+      "question": "عايز شقة في حدود مليونين",
+      "expected": null,
+      "predicted": null,
+      "abstained": true,
+      "reason": "filters",
+      "score": null,
+      "ok": true
+    },
+    {
+      "id": "o07",
+      "kind": "out_of_scope",
+      "question": "عايز شقة 4 غرف في أكتوبر",
+      "expected": null,
+      "predicted": null,
+      "abstained": true,
+      "reason": "filters",
+      "score": null,
+      "ok": true
+    },
+    {
+      "id": "o08",
+      "kind": "out_of_scope",
+      "question": "شقة 4 غرف في المعادي",
+      "expected": null,
+      "predicted": null,
+      "abstained": true,
+      "reason": "filters",
+      "score": null,
+      "ok": true
+    },
+    {
+      "id": "o09",
+      "kind": "out_of_scope",
+      "question": "عايز حاجة زي كده في التجمع الخامس",
+      "expected": null,
+      "predicted": "VD-104",
+      "abstained": false,
+      "reason": "",
+      "score": 0.458,
+      "ok": false
+    },
+    {
+      "id": "o10",
+      "kind": "out_of_scope",
+      "question": "فيه حاجة زي دي في الشيخ زايد؟",
+      "expected": null,
+      "predicted": null,
+      "abstained": true,
+      "reason": "not_a_property",
+      "score": null,
+      "ok": true
+    }
+  ]
+}
