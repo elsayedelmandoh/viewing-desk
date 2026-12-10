@@ -4,12 +4,15 @@ A photo-aware property enquiry desk for estate agencies, in Arabic. A buyer send
 
 **Live demo:** https://elsayedelmandoh-viewing-desk.static.hf.space
 
-**The listings and the photos are a synthetic sample made for the demo. There is no client, no agency and no real home in it.**
+> الوحدات اللي هنا بيانات تجريبية للعرض — حط وحداتك إنت مكانها.
+>
+> The 25 listings and their images are sample data. You replace them with your own inventory and the desk matches against whatever you load.
 
 ## Table of Contents
 - [Overview](#overview)
 - [Key Features](#key-features)
 - [How it answers](#how-it-answers)
+- [Screenshots](#screenshots)
 - [Evaluation](#evaluation)
 - [Setup](#setup)
 - [Usage](#usage)
@@ -50,20 +53,31 @@ What is in the box:
 4. **Answer or abstain** — top match must clear a score threshold and, when a photo was supplied, at least one listing photo must be genuinely close. Otherwise the desk refuses and offers to widen.
 5. **Book** — deterministic slots per listing, and a confirmation with a reference.
 
+## Screenshots
+
+**A photo question, answered.** The visitor picks a sample photo (VD-201, a villa in Sheikh Zayed) and asks `فيلا في الشيخ زايد فيها حمام سباحة`. The desk describes the photo in one line, returns the matching unit with the street it came from, and offers four viewing slots.
+
+![A photo question answered in Arabic: photo description, matched unit VD-201, its source, and four viewing slots](docs/images/demo-answer.png)
+
+**The booking.** Choosing slot 1 returns a confirmation line with a reference (`VD-8FF8C1`) and the demo disclaimer.
+
+![Booking confirmation in Arabic with reference VD-8FF8C1](docs/images/demo-booking.png)
+
+Both screenshots are of the live Space, running the engine in the visitor's browser.
+
 ## Evaluation
 
 25 Arabic cases: 15 answerable (each with a photo of the listing, some with brightness, crop or JPEG changes) and 10 deliberately out of scope (missing area, too many bedrooms, price below the cheapest unit, a chart and a card instead of a property photo, photos that are not in the sample).
 
 Measured by `python eval/run_eval.py` on this repository:
 
-| metric | value |
-| --- | --- |
-| cases | 25 (15 answerable, 10 out of scope) |
-| accuracy@1 on answerable | **1.00** (15/15) |
-| accuracy@3 on answerable | **1.00** (15/15) |
-| answered rate on answerable | 1.00 |
-| abstention rate on out-of-scope | **0.90** (9/10) |
-| wrong answers on out-of-scope | 1 |
+| metric | n | value |
+| --- | --- | --- |
+| accuracy@1 on answerable | 15 | **1.00** (15/15) |
+| accuracy@3 on answerable | 15 | **1.00** (15/15) |
+| answered rate on answerable | 15 | 1.00 |
+| abstention rate on out-of-scope | 10 | **0.90** (9/10) |
+| wrong answers on out-of-scope | 10 | 1 |
 
 The one miss is `o09`: a photo of a bathroom that is not in the sample, with "عايز حاجة زي كده في التجمع الخامس". The colour layout of that picture sits close to one listing photo, so the desk answered instead of refusing. A perfect score on 15 answerable cases also says less than it looks: the sample photos are generated art with distinct palettes, and real phone photos will be harder. The full case table is in `eval/results.md`.
 
