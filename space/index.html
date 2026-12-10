@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب استعلامات المعاينة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>مكتب استعلامات المعاينة</h1>
+  </div>
+  <p class="sub">عينة تجريبية لشركة عقارات: 25 وحدة وصور توضيحية. لا شركة ولا عميل ولا وحدة حقيقية.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <label class="label" for="q">سؤالك</label>
+    <textarea id="q" rows="3" placeholder="مثال: عايز شقة 3 غرف في التجمع الخامس في حدود 7 مليون"></textarea>
+    <div class="chips" id="chips"></div>
+
+    <div class="row">
+      <label class="file" for="photo">
+        <input type="file" id="photo" accept="image/*">
+        <span id="photoName">ارفع صورة الوحدة (اختياري)</span>
+      </label>
+      <button id="send" class="primary" disabled>ابعت السؤال</button>
+      <button id="widen" disabled>وسّع البحث</button>
+    </div>
+
+    <details class="samples">
+      <summary>أو اختر صورة من صور العينة</summary>
+      <div class="thumbs" id="thumbs"></div>
+    </details>
+
+    <p class="status" id="status">جاري تحميل المحرك... أول تحميل بياخد شوية ثواني.</p>
+  </section>
+
+  <section class="panel answer-panel">
+    <div id="answer" class="answer">
+      <p class="muted">ارفع صورة واسأل عن وحدة، وأنا أقولك الصورة بتوضح إيه، وأجيب الوحدات المطابقة من العينة، وأقدر أحجزلك معاينة.</p>
+    </div>
+    <div class="booking">
+      <select id="slot" disabled><option value="">مواعيد المعاينة</option></select>
+      <button id="book" disabled>احجز المعاينة</button>
+    </div>
+    <p id="confirm" class="confirm"></p>
+  </section>
+</main>
+
+<footer>
+  نسخة تجريبية: الصور رسومات توضيحية والبيانات مُختلقة. الحجز لا يكتب في أي تقويم ولا يرسل أي شيء لأي شركة.
+  المحرك بيشتغل داخل المتصفح بالكامل (Pyodide) على نفس كود البايثون اللي في الريبو.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

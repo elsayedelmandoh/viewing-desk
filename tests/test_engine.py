@@ -76,6 +76,33 @@ def test_vision_description():
     assert "منظر داخلي" in line
 
 
+def test_empty_question_is_clean():
+    res = DESK.ask("")
+    assert res.abstained
+    assert res.answer.strip()
+
+
+def test_english_question_falls_through_cleanly():
+    res = DESK.ask("do you have any apartments in New Cairo under 7 million")
+    assert res.abstained
+    assert "بالعربي" in res.answer
+
+
+def test_broken_image_does_not_crash(tmp_path):
+    bad = tmp_path / "bad.png"
+    bad.write_bytes(b"not really an image")
+    res = DESK.ask("عايز شقة في التجمع الخامس", image=str(bad))
+    assert res.image_error
+    assert res.matches, "لازم يجاوب من السؤال لوحده"
+
+
+def test_widen_drops_price_limit():
+    strict = DESK.ask("عايز شقة 3 غرف في التجمع الخامس في حدود 3 مليون")
+    assert strict.abstained and strict.reason == "filters"
+    wide = DESK.ask("عايز شقة 3 غرف في التجمع الخامس في حدود 3 مليون", widen=True)
+    assert not wide.abstained
+
+
 def test_no_real_client_data():
     with open(os.path.join(ROOT, "data", "listings.json"), encoding="utf-8") as fh:
         blob = fh.read()

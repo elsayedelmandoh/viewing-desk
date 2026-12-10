@@ -166,3 +166,8 @@ def is_booking_request(text):
 def wants_widen(text):
     t = normalize(text)
     return any(w in t for w in ("وسع", "أوسع", "اوسع", "وسّع", "شيل الحد", "من غير حد", "ايوه وسع"))
+
+
+def has_arabic(value):
+    """هل النص فيه حروف عربية؟"""
+    return bool(re.search(r"[\u0600-\u06FF]", value or ""))

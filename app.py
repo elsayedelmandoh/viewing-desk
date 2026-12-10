@@ -43,7 +43,10 @@ def ask(question, image):
         return WELCOME, gr.update(choices=[], value=None), {}
     if not question:
         question = "عايز وحدة زي اللي في الصورة"
-    res = desk.ask(question, image=image)
+    try:
+        res = desk.ask(question, image=image)
+    except Exception:
+        return "حصل خطأ غير متوقع وأنا بقرا السؤال. جرّب تاني، ولو المشكلة كررت ابعتلي الصورة لوحدها.", gr.update(choices=[], value=None), {}
     state = {}
     choices = []
     if res.matches:
@@ -55,7 +58,10 @@ def ask(question, image):
 
 def widen(question, image):
     question = (question or "").strip() or "عايز وحدة زي اللي في الصورة"
-    res = desk.ask(question, image=image, widen=True)
+    try:
+        res = desk.ask(question, image=image, widen=True)
+    except Exception:
+        return "حصل خطأ غير متوقع وأنا بوسّع البحث. جرّب تاني.", gr.update(choices=[], value=None), {}
     state = {"listing_id": res.matches[0].id} if res.matches else {}
     choices = [f"{s['index']} — {desk._slot_label(s)}" for s in res.slots]
     return res.answer, gr.update(choices=choices, value=None), state
@@ -66,8 +72,11 @@ def book(slot_choice, state):
         return "اختر موعد من القائمة الأول."
     if not state or "listing_id" not in state:
         return "مفيش وحدة مطابقة تحجز لها معاينة. اسأل عن وحدة الأول."
-    index = int(str(slot_choice).split("—")[0].strip())
-    return desk.book(state["listing_id"], index)["message"]
+    try:
+        index = int(str(slot_choice).split("—")[0].strip())
+        return desk.book(state["listing_id"], index)["message"]
+    except Exception:
+        return "مش قادر أحجز الموعد ده. اختار موعد تاني من القائمة."
 
 
 _blocks_kwargs = {} if _MAJOR >= 6 else {"css": CSS}

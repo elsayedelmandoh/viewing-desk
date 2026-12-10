@@ -2,7 +2,9 @@
 
 A photo-aware property enquiry desk for estate agencies, in Arabic. A buyer sends a question with a photo of a property, the assistant says in one line what the photo shows, matches the question against the agency's listings, answers with the matching units and their source, and can book a viewing slot. When nothing matches it says so and offers to widen the search instead of inventing a unit.
 
-This is a working demo built as the evidence behind a service gig. **The listings and the photos are a synthetic sample made for the demo. There is no client, no agency and no real home in it.**
+**Live demo:** https://elsayedelmandoh-viewing-desk.static.hf.space
+
+**The listings and the photos are a synthetic sample made for the demo. There is no client, no agency and no real home in it.**
 
 ## Table of Contents
 - [Overview](#overview)
@@ -11,6 +13,7 @@ This is a working demo built as the evidence behind a service gig. **The listing
 - [Evaluation](#evaluation)
 - [Setup](#setup)
 - [Usage](#usage)
+- [Deployment](#deployment)
 - [Limitations](#limitations)
 - [Contributing](#contributing)
 - [Author](#author)
@@ -28,7 +31,7 @@ What is in the box:
 - `data/listings.json` — 25 synthetic listings with generated placeholder images
 - `scripts/make_data.py`, `scripts/make_eval.py` — regenerate the sample and the test set
 - `eval/` — 25 Arabic test cases and the runner that produced the numbers below
-- `tests/` — pytest suite
+- `tests/` — pytest suite (14 tests)
 
 ## Key Features
 
@@ -108,12 +111,22 @@ print(res.answer)
 print(desk.book("VD-201", 1)["message"])
 ```
 
+## Deployment
+
+The public demo is a **static Hugging Face Space**: the browser downloads Pyodide, loads numpy and Pillow, and runs the same `viewing_desk` package from this repository. There is no server, no container and no GPU, so the Space stays free to host and nothing leaves the visitor's browser.
+
+- Space: https://huggingface.co/spaces/elsayedelmandoh/viewing-desk (source in `space/`)
+- To update it, change `viewing_desk/` here, copy the package into `space/viewing_desk/`, and push `space/` to the Space repository.
+
+If you would rather host the Gradio interface on your own machine or server, `python app.py` is the whole deployment; put it behind any reverse proxy and set the port with `server_port` in `app.py`.
+
 ## Limitations
 
 - The image side compares colour and layout, not semantics. It tells an interior from an exterior and finds the listing photo that looks like the query photo; it does not recognise "kitchen" or "balcony". A photo whose palette matches a listing photo can be pulled toward it, which is the one failure in the evaluation.
 - The inventory is 25 synthetic units. There is no database, no CRM and no calendar integration in this demo.
 - Booking is a demo confirmation: nothing is written to a calendar and nothing is sent to anyone.
-- Arabic only. There is no English mode in the product; the strings live in `viewing_desk/i18n.py` if a second language is ever wanted.
+- Arabic only. An English question does not crash and does not invent a match: it gets a clean Arabic answer that offers to widen the search and asks for the question in Arabic.
+- Odd input is handled: an empty question, a photo with no question, a corrupt or unsupported image file, and a question about an area that is not in the sample all return a written answer rather than an error.
 
 ## Contributing
 

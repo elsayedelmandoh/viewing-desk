@@ -43,6 +43,8 @@ class EnquiryResult:
     slots: list = field(default_factory=list)
     answer: str = ""
     nearest: list = field(default_factory=list)
+    image_error: bool = False
+    question: str = ""
 
 
 class ViewingDesk:
@@ -107,6 +109,7 @@ class ViewingDesk:
 
     # ---- نقطة الدخول ----------------------------------------------------
     def ask(self, question, image=None, widen=False):
+        question = (question or "").strip()
         cons = text.extract_constraints(question)
         if widen:
             for key in ("max_price", "min_price", "min_size", "bedrooms", "bathrooms"):
@@ -116,10 +119,17 @@ class ViewingDesk:
         photo_line = None
         img_vec = None
         photo_is_property = True
+        image_error = False
         if image is not None:
-            photo_line = vision.describe(image)
-            photo_is_property = vision.looks_like_property(image)
-            img_vec = self.descriptor.transform(image)
+            try:
+                photo_line = vision.describe(image)
+                photo_is_property = vision.looks_like_property(image)
+                img_vec = self.descriptor.transform(image)
+            except Exception:
+                # صورة تالفة أو صيغة مش مدعومة: نكمل بالسؤال بدل ما نقع
+                image_error = True
+                photo_line = None
+                img_vec = None
 
         dropped = {}
         candidates = []
@@ -149,6 +159,8 @@ class ViewingDesk:
         scored.sort(key=lambda m: m.score, reverse=True)
 
         result = EnquiryResult(photo_line=photo_line)
+        result.image_error = image_error
+        result.question = question
         result.nearest = scored[:3]
 
         if not candidates:
@@ -185,7 +197,10 @@ class ViewingDesk:
                 f"{item['price_egp']:,} جنيه (تطابق {m.score:.2f})")
 
     def _render(self, res):
-        lines = [f"{i18n.t('photo')}: {res.photo_line}" if res.photo_line else i18n.t("no_photo")]
+        if res.image_error:
+            lines = [i18n.t("image_error")]
+        else:
+            lines = [f"{i18n.t('photo')}: {res.photo_line}" if res.photo_line else i18n.t("no_photo")]
         if res.abstained:
             lines.append(i18n.t("no_match"))
             if res.reason == "filters":
@@ -194,6 +209,8 @@ class ViewingDesk:
             else:
                 lines.append(i18n.t("low"))
             lines.append(i18n.t("widen"))
+            if not text.has_arabic(res.question):
+                lines.append(i18n.t("non_arabic"))
             if res.nearest:
                 lines.append("")
                 lines.append(f"{i18n.t('closest')}:")
