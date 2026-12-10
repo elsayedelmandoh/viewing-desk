@@ -63,7 +63,11 @@ What is in the box:
 
 ![Booking confirmation in Arabic with reference VD-8FF8C1](docs/images/demo-booking.png)
 
-Both screenshots are of the live Space, running the engine in the visitor's browser.
+**When it should refuse, it refuses.** `شقة في الرياض` — an area that is not in the inventory. The desk says nothing matches, names the filter that removed everything (the area), and offers to widen the search. No unit is invented, and the booking control stays empty.
+
+![Abstention in Arabic: no match, the area filter named, an offer to widen the search](docs/images/demo-abstain.png)
+
+All three screenshots are of the live Space, running the engine in the visitor's browser.
 
 ## Evaluation
 
