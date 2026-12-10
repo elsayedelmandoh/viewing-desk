@@ -57,15 +57,15 @@ What is in the box:
 
 **A photo question, answered.** The visitor picks a sample photo (VD-201, a villa in Sheikh Zayed) and asks `فيلا في الشيخ زايد فيها حمام سباحة`. The desk describes the photo in one line, returns the matching unit with the street it came from, and offers four viewing slots.
 
-![A photo question answered in Arabic: photo description, matched unit VD-201, its source, and four viewing slots](docs/images/demo-answer.png)
+![A photo question answered in Arabic: photo description, matched unit VD-201, its source, and four viewing slots](docs/images/viewing-desk-answer.png)
 
-**The booking.** Choosing slot 1 returns a confirmation line with a reference (`VD-8FF8C1`) and the demo disclaimer.
+**The booking.** Choosing slot 1 returns a confirmation line with a reference (`VD-8FF8C1`) and a line saying what the booking does and does not do: no calendar entry, nothing sent to an agency.
 
-![Booking confirmation in Arabic with reference VD-8FF8C1](docs/images/demo-booking.png)
+![Booking confirmation in Arabic with reference VD-8FF8C1](docs/images/viewing-desk-booking.png)
 
 **When it should refuse, it refuses.** `شقة في الرياض` — an area that is not in the inventory. The desk says nothing matches, names the filter that removed everything (the area), and offers to widen the search. No unit is invented, and the booking control stays empty.
 
-![Abstention in Arabic: no match, the area filter named, an offer to widen the search](docs/images/demo-abstain.png)
+![Abstention in Arabic: no match, the area filter named, an offer to widen the search](docs/images/viewing-desk-abstain.png)
 
 All three screenshots are of the live Space, running the engine in the visitor's browser.
 
