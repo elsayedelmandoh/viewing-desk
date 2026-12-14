@@ -8,6 +8,10 @@ A photo-aware property enquiry desk for estate agencies, in Arabic. A buyer send
 >
 > The 25 listings and their images are sample data. You replace them with your own inventory and the desk matches against whatever you load.
 
+## Demo
+
+Also on YouTube: [Viewing Desk — Arabic property viewing assistant demo](https://youtu.be/sAV3riZj05M).
+
 ## Table of Contents
 - [Overview](#overview)
 - [Key Features](#key-features)
